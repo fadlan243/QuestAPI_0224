@@ -110,3 +110,11 @@ fun HomeBody(
     }
 }
 
+@Composable
+fun LoadingScreen(modifier: Modifier = Modifier) {
+    Image(
+        modifier = modifier.size(200.dp),
+        painter = painterResource(R.drawable.riki),
+        contentDescription = stringResource(R.string.loading)
+    )
+}
