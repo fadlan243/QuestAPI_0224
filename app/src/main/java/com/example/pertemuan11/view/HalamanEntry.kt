@@ -8,7 +8,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -24,12 +23,12 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.pertemuan11.uicontroller.route.DestinasiEntry
-import com.example.pertemuan11.viewmodel.DetailSiswa
-import com.example.pertemuan11.viewmodel.EntryViewModel
-import com.example.pertemuan11.viewmodel.PenyediaViewModel
 import com.example.pertemuan11.R
-import com.example.pertemuan11.viewmodel.UIStateSiswa
+import com.example.pertemuan11.modeldata.DetailSiswa
+import com.example.pertemuan11.modeldata.UIStateSiswa
+import com.example.pertemuan11.uicontroller.route.DestinasiEntry
+import com.example.pertemuan11.viewmodel.EntryViewModel
+import com.example.pertemuan11.viewmodel.provider.PenyediaViewModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,11 +49,10 @@ fun EntrySiswaScreen(
                 navigateUp = navigateBack,
                 scrollBehavior = scrollBehavior
             )
-        }
-    ) { innerPadding ->
+        }) { innerPadding ->
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
-            onSiswaValueChange = viewModel::updateUIState,
+            onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
                     viewModel.addSiswa()
@@ -140,9 +138,8 @@ fun FormTambahSiswa(
             )
         }
         HorizontalDivider(
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium)),
             thickness = dimensionResource(R.dimen.padding_small),
-            color = DividerDefaults.color
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium))
         )
     }
 }
